@@ -1,0 +1,15 @@
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="MissingDefaultResource">
+    <!-- Material 3 – Dark -->
+    <color name="md_theme_dark_primary">#BBC3FF</color>
+    <color name="md_theme_dark_onPrimary">#0F218C</color>
+
+    <color name="md_theme_dark_secondary">#C2C6FF</color>
+    <color name="md_theme_dark_onSecondary">#1E246B</color>
+
+    <color name="md_theme_dark_surface">#121316</color>
+    <color name="md_theme_dark_onSurface">#E2E2E6</color>
+
+    <color name="md_theme_dark_background">#121316</color>
+    <color name="md_theme_dark_onBackground">#E2E2E6</color>
+</resources>

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ===== Permisos base (recomendados para tu app) ===== -->
+    <!-- Red (Firebase, APIs, etc.) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- Audio (control por voz) -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Requerido en Android 10+ para servicios en primer plano -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Android 14+ (API 34): tipo de servicio en primer plano para micrófono -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+
+    <!-- Ubicación (para viajes, mapa, etc.) -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- Si luego necesitas rastrear en background, agrega (y pide por runtime):
+         <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" /> -->
+
+    <!-- Notificaciones (Android 13+, pedir por runtime si las usas) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- ===== Declaración de features (no bloquear instalaciones en emuladores sin HW) ===== -->
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LinkGo"
+        tools:targetApi="31">
+
+        <!-- 🧭 Activity principal -->
+        <activity
+            android:name=".presentation.app.MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+
+        <!-- 🔈 Servicio de voz (foreground).
+             Cuando lo implementes, inicia como servicio en primer plano y muestra una notificación. -->
+        <service
+            android:name=".presentation.voice.VoiceService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="microphone|location" />
+        <!-- Quita "location" si no va a capturar ubicación desde el servicio -->
+
+        <!-- (Opcional) Si luego usas Firebase Messaging:
+        <service
+            android:name=".data.firebase.fcm.FcmService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        -->
+
+    </application>
+</manifest>

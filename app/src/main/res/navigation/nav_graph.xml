@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <!-- ========================================================= -->
+    <!-- 🔐 AUTHENTICATION FLOW -->
+    <!-- ========================================================= -->
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.linkgo.presentation.feature.auth.LoginFragment"
+        android:label="@string/login_title"
+        tools:layout="@layout/fragment_login">
+
+        <!-- Login OK -> Home -->
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+        <!-- Ir a Registro -->
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_left" />
+
+        <!-- Ir a Olvidé contraseña -->
+        <action
+            android:id="@+id/action_loginFragment_to_forgotPasswordFragment"
+            app:destination="@id/forgotPasswordFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_left" />
+    </fragment>
+
+    <!-- 📝 REGISTRO -->
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.linkgo.presentation.feature.auth.RegisterFragment"
+        android:label="@string/register_title"
+        tools:layout="@layout/fragment_register">
+
+        <!-- Registro OK -> Home -->
+        <action
+            android:id="@+id/action_registerFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out" />
+
+        <!-- Volver a Login -->
+        <action
+            android:id="@+id/action_registerFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/slide_in_left"
+            app:exitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <!-- 🔑 OLVIDÉ CONTRASEÑA -->
+    <fragment
+        android:id="@+id/forgotPasswordFragment"
+        android:name="com.linkgo.presentation.feature.auth.ForgotPasswordFragment"
+        android:label="@string/forgot_title"
+        tools:layout="@layout/fragment_forgot_password">
+
+        <!-- Volver a Login -->
+        <action
+            android:id="@+id/action_forgotPasswordFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:enterAnim="@anim/slide_in_left"
+            app:exitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <!-- ========================================================= -->
+    <!-- 🏠 HOME (USUARIO) -->
+    <!-- ========================================================= -->
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.linkgo.presentation.feature.home.HomeFragment"
+        android:label="@string/nav_home"
+        tools:layout="@layout/fragment_home">
+
+        <action
+            android:id="@+id/action_homeFragment_to_profileFragment"
+            app:destination="@id/profileFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+        <action
+            android:id="@+id/action_homeFragment_to_requestRideFragment"
+            app:destination="@id/requestRideFragment"
+            app:enterAnim="@anim/fade_in"
+            app:exitAnim="@anim/fade_out" />
+
+        <!-- Acceso rápido a la bandeja del conductor (si el rol lo requiere) -->
+        <action
+            android:id="@+id/action_homeFragment_to_driverInboxFragment"
+            app:destination="@id/driverInboxFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <!-- ========================================================= -->
+    <!-- 👤 PERFIL -->
+    <!-- ========================================================= -->
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.linkgo.presentation.feature.profile.ProfileFragment"
+        android:label="@string/nav_profile"
+        tools:layout="@layout/fragment_profile">
+        <action
+            android:id="@+id/action_profileFragment_to_settingsFragment"
+            app:destination="@id/settingsFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+    </fragment>
+
+    <!-- ========================================================= -->
+    <!-- ⚙️ CONFIGURACIÓN -->
+    <!-- ========================================================= -->
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.linkgo.presentation.feature.settings.SettingsFragment"
+        android:label="@string/nav_settings"
+        tools:layout="@layout/fragment_settings" />
+
+    <!-- ========================================================= -->
+    <!-- 🚗 SOLICITAR VIAJE -->
+    <!-- ========================================================= -->
+    <fragment
+        android:id="@+id/requestRideFragment"
+        android:name="com.linkgo.presentation.feature.ride_request.RequestRideFragment"
+        android:label="@string/request_ride_title"
+        tools:layout="@layout/fragment_request_ride">
+
+        <!-- (Opcional) Deep link para abrir solicitud de viaje -->
+        <deepLink
+            app:uri="linkgo://ride/request" />
+
+        <action
+            android:id="@+id/action_requestRideFragment_to_rideDetailFragment"
+            app:destination="@id/rideDetailFragment"
+            app:enterAnim="@anim/slide_in_up"
+            app:exitAnim="@anim/fade_out"
+            app:popEnterAnim="@anim/fade_in"
+            app:popExitAnim="@anim/slide_out_down" />
+    </fragment>
+
+    <!-- ========================================================= -->
+    <!-- 📦 DETALLE DEL VIAJE -->
+    <!-- ========================================================= -->
+    <fragment
+        android:id="@+id/rideDetailFragment"
+        android:name="com.linkgo.presentation.feature.ride_detail.RideDetailFragment"
+        android:label="@string/ride_detail_title"
+        tools:layout="@layout/fragment_ride_detail">
+
+        <argument
+            android:name="rideId"
+            app:argType="string"
+            android:nullable="false" />
+
+        <!-- (Opcional) Deep link con parámetro -->
+        <deepLink
+            app:uri="linkgo://ride/detail/{rideId}" />
+    </fragment>
+
+    <!-- ========================================================= -->
+    <!-- 🚖 BANDEJA DEL CONDUCTOR -->
+    <!-- ========================================================= -->
+    <fragment
+        android:id="@+id/driverInboxFragment"
+        android:name="com.linkgo.presentation.feature.driver_inbox.DriverInboxFragment"
+        android:label="@string/driver_inbox_title"
+        tools:layout="@layout/fragment_driver_inbox" />
+
+    <!-- ========================================================= -->
+    <!-- 🌐 GLOBAL ACTIONS -->
+    <!-- ========================================================= -->
+    <action
+        android:id="@+id/action_global_to_loginFragment"
+        app:destination="@id/loginFragment"
+        app:popUpTo="@id/homeFragment"
+        app:popUpToInclusive="true"
+        app:enterAnim="@anim/fade_in"
+        app:exitAnim="@anim/fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_homeFragment"
+        app:destination="@id/homeFragment"
+        app:popUpTo="@id/loginFragment"
+        app:popUpToInclusive="true"
+        app:enterAnim="@anim/fade_in"
+        app:exitAnim="@anim/fade_out" />
+
+    <action
+        android:id="@+id/action_global_to_driverInboxFragment"
+        app:destination="@id/driverInboxFragment"
+        app:enterAnim="@anim/slide_in_right"
+        app:exitAnim="@anim/slide_out_left" />
+
+</navigation>

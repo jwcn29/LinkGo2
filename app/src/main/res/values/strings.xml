@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ========================================================= -->
+    <!-- 🌐 APP INFO -->
+    <!-- ========================================================= -->
+    <string name="app_name">LinkGo</string>
+    <string name="app_tagline">Conecta tu camino, viaja seguro.</string>
+
+    <!-- ========================================================= -->
+    <!-- 🔐 LOGIN -->
+    <!-- ========================================================= -->
+    <string name="login_title">Iniciar sesión</string>
+    <string name="hint_email">Correo</string>
+    <string name="hint_password">Contraseña</string>
+    <string name="login_remember">Recordarme</string>
+    <string name="login_btn">Entrar</string>
+    <string name="login_forgot">¿Olvidaste tu contraseña?</string>
+    <string name="login_go_to_register">¿No tienes cuenta? Regístrate</string>
+    <string name="helper_email_format">Ej. usuario@dominio.com</string>
+    <string name="helper_password_rules">Mínimo 8 caracteres</string>
+
+    <!-- ========================================================= -->
+    <!-- 🧾 REGISTRO -->
+    <!-- ========================================================= -->
+    <string name="register_title">Crear cuenta</string>
+    <string name="hint_fullname">Nombre completo</string>
+    <string name="hint_phone_optional">Teléfono (opcional)</string>
+    <string name="hint_confirm_password">Confirmar contraseña</string>
+    <string name="register_btn">Registrarme</string>
+    <string name="register_go_to_login">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="helper_phone_optional">Para contacto si es necesario</string>
+    <string name="helper_password_rules_strong">Mín. 8 caracteres, 1 mayúscula y 1 número</string>
+    <string name="helper_confirm_password">Repite tu contraseña</string>
+    <string name="register_terms">Acepto los Términos y la Política de Privacidad</string>
+    <string name="register_success">Registro completado correctamente</string>
+
+    <!-- ========================================================= -->
+    <!-- 🔑 OLVIDÉ CONTRASEÑA -->
+    <!-- ========================================================= -->
+    <string name="forgot_title">Recuperar contraseña</string>
+    <string name="forgot_btn">Enviar enlace</string>
+    <string name="forgot_hint">Ingresa tu correo para recibir un enlace de recuperación</string>
+    <string name="forgot_email_sent">Te enviamos un enlace de restablecimiento a tu correo.</string>
+
+    <!-- ========================================================= -->
+    <!-- 🏠 HOME -->
+    <!-- ========================================================= -->
+    <string name="nav_home">Inicio</string>
+    <string name="home_welcome">¡Bienvenido a LinkGo!</string>
+    <string name="home_empty_state">No hay viajes activos por el momento.</string>
+    <string name="home_voice_banner">🎙️ Control por voz activado</string>
+    <string name="home_recent_rides">Tus últimos viajes</string>
+    <string name="home_active_trip">Viaje activo</string>
+
+    <!-- ========================================================= -->
+    <!-- 👤 PERFIL -->
+    <!-- ========================================================= -->
+    <string name="nav_profile">Perfil</string>
+    <string name="profile_name_placeholder">Tu nombre</string>
+    <string name="profile_edit">Editar perfil</string>
+    <string name="profile_email_label">Correo electrónico</string>
+    <string name="profile_phone_label">Teléfono</string>
+    <string name="profile_logout">Cerrar sesión</string>
+    <string name="profile_save_changes">Guardar cambios</string>
+    <string name="profile_update_success">Perfil actualizado correctamente</string>
+
+    <!-- ========================================================= -->
+    <!-- ⚙️ CONFIGURACIÓN -->
+    <!-- ========================================================= -->
+    <string name="nav_settings">Configuración</string>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_notification">Notificaciones</string>
+    <string name="settings_privacy">Privacidad</string>
+    <string name="settings_language">Idioma</string>
+    <string name="settings_about">Acerca de LinkGo</string>
+    <string name="settings_voice_control">Activar control por voz</string>
+    <string name="settings_dark_mode">Modo oscuro</string>
+    <string name="settings_logout_confirm">¿Deseas cerrar sesión?</string>
+
+    <!-- ========================================================= -->
+    <!-- 🚗 VIAJES -->
+    <!-- ========================================================= -->
+    <string name="request_ride_title">Solicitar viaje</string>
+    <string name="request_ride_subtitle">Selecciona tu destino y confirma tu viaje</string>
+    <string name="request_ride_btn">Confirmar viaje</string>
+    <string name="ride_detail_title">Detalle del viaje</string>
+    <string name="ride_in_progress">Viaje en curso</string>
+    <string name="ride_completed">Viaje completado</string>
+    <string name="ride_cancelled">Viaje cancelado</string>
+    <string name="ride_driver_label">Conductor</string>
+    <string name="ride_vehicle_label">Vehículo</string>
+    <string name="ride_fare_label">Tarifa</string>
+    <string name="ride_eta_label">Tiempo estimado</string>
+    <string name="ride_status_label">Estado</string>
+
+    <!-- ========================================================= -->
+    <!-- 🚖 BANDEJA DEL CONDUCTOR -->
+    <!-- ========================================================= -->
+    <string name="driver_inbox_title">Bandeja del conductor</string>
+    <string name="driver_inbox_empty">No tienes viajes asignados por ahora.</string>
+    <string name="driver_inbox_empty_cd">Sin viajes disponibles</string>
+    <string name="driver_inbox_refresh_cd">Actualizar bandeja</string>
+    <string name="driver_ride_assigned">Asignado</string>
+    <string name="driver_ride_pending">En espera</string>
+    <string name="driver_ride_completed">Completado</string>
+    <string name="driver_ride_cancelled">Cancelado</string>
+    <string name="driver_inbox_updated">Lista actualizada</string>
+
+    <!-- ========================================================= -->
+    <!-- 🧭 NAVEGACIÓN GLOBAL -->
+    <!-- ========================================================= -->
+    <string name="nav_home_label">Inicio</string>
+    <string name="nav_profile_label">Perfil</string>
+    <string name="nav_settings_label">Ajustes</string>
+    <string name="nav_driver_label">Conductor</string>
+
+    <!-- ========================================================= -->
+    <!-- ⚠️ ERRORES Y VALIDACIONES -->
+    <!-- ========================================================= -->
+    <string name="error_required">Campo obligatorio</string>
+    <string name="error_email">Correo inválido</string>
+    <string name="error_password_len">La contraseña debe tener al menos 8 caracteres</string>
+    <string name="error_password_not_match">Las contraseñas no coinciden</string>
+    <string name="error_email_in_use">Este correo ya está registrado</string>
+    <string name="error_network">Sin conexión a internet</string>
+    <string name="error_generic">Ocurrió un error. Intenta de nuevo.</string>
+    <string name="error_no_results">No se encontraron resultados</string>
+    <string name="error_unauthorized">Sesión expirada. Inicia sesión nuevamente.</string>
+
+    <!-- ========================================================= -->
+    <!-- 📣 MENSAJES / ESTADOS -->
+    <!-- ========================================================= -->
+    <string name="msg_loading">Cargando...</string>
+    <string name="msg_saving">Guardando cambios...</string>
+    <string name="msg_updating">Actualizando datos...</string>
+    <string name="msg_retry">Reintentar</string>
+    <string name="msg_success">Operación completada correctamente</string>
+
+    <!-- ========================================================= -->
+    <!-- ♿ ACCESIBILIDAD -->
+    <!-- ========================================================= -->
+    <string name="cd_app_logo">Logo de la aplicación</string>
+    <string name="cd_profile_avatar">Foto de perfil del usuario</string>
+    <string name="cd_back_button">Volver atrás</string>
+    <string name="cd_refresh_button">Botón para actualizar contenido</string>
+    <string name="cd_navigate_up">Volver</string>
+
+    <!-- ========================================================= -->
+    <!-- ℹ️ ACERCA DE -->
+    <!-- ========================================================= -->
+    <string name="about_title">Acerca de LinkGo</string>
+    <string name="about_version">Versión</string>
+    <string name="about_description">LinkGo es una aplicación creada para conectar pasajeros y conductores de forma segura, eficiente y moderna.</string>
+    <string name="about_rights">© 2025 LinkGo. Todos los derechos reservados.</string>
+
+</resources>

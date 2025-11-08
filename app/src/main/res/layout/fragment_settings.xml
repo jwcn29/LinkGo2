@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:padding="24dp"
+    tools:context=".presentation.feature.settings.SettingsFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:divider="?attr/dividerHorizontal"
+        android:showDividers="middle">
+
+        <!-- 🧭 Encabezado -->
+        <TextView
+            android:id="@+id/tv_settings_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+            android:textStyle="bold"
+            android:layout_marginBottom="16dp"
+            tools:text="Configuración"/>
+
+        <!-- 🎙️ Control de voz -->
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/switchVoiceMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_voice_control"
+            android:checked="false"
+            app:useMaterialThemeColors="true"
+            app:icon="@drawable/ic_mic"
+            android:layout_marginBottom="8dp"
+            tools:checked="true"/>
+
+        <!-- 🔊 Estado actual -->
+        <TextView
+            android:id="@+id/tv_mode_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.Material3.BodyMedium"
+            android:text="@string/settings_voice_status_off"
+            android:layout_marginTop="4dp"
+            tools:text="Modo actual: MANUAL"/>
+
+        <!-- ⚙️ Más ajustes (expansible a futuro) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardMoreSettings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            app:cardCornerRadius="12dp"
+            app:cardElevation="2dp"
+            app:strokeColor="?attr/colorOutlineVariant"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_notification"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                    app:drawableStartCompat="@drawable/ic_notifications"
+                    app:drawablePadding="8dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_privacy"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                    android:layout_marginTop="8dp"
+                    app:drawableStartCompat="@drawable/ic_privacy"
+                    app:drawablePadding="8dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_about"
+                    android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+                    android:layout_marginTop="8dp"
+                    app:drawableStartCompat="@drawable/ic_info"
+                    app:drawablePadding="8dp"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
